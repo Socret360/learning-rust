@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-10-08
+Last updated: 2026-10-18
 Book: *The Rust Programming Language*, 3rd edition (Rust 1.90+, edition 2024).
 
 ## Current position
@@ -10,9 +10,8 @@ Book: *The Rust Programming Language*, 3rd edition (Rust 1.90+, edition 2024).
   package; `mod` tree, `pub` on structs vs enums, `crate::`/`super::` paths,
   `use`, and `front_of_house` split into `front_of_house.rs` +
   `front_of_house/hosting.rs`) and `backyard` (`garden/vegetables.rs`,
-  `use crate::garden::vegetables::Asparagus`). Both build.
-- Note: `backyard/`, `restaurant/` and their `settings.json` registrations are
-  **uncommitted**.
+  `use crate::garden::vegetables::Asparagus`). Both build. Committed in
+  `rpb: ch7: packages, crates, and modules`.
 - Ch 6 code-alongs are done in `enums` (variants, `Option`, `match`,
   `if let`, `let...else`). Committed in `rpb: ch6: enums and pattern matching`.
 - Ch 5 code-alongs are done: `structs` (definition, instantiation, field
@@ -22,7 +21,13 @@ Book: *The Rust Programming Language*, 3rd edition (Rust 1.90+, edition 2024).
   methods`.
 - Ch 4 code-alongs are done: ownership, references, and slices (`first_word` in
   `ownership`), plus `string_type` and `variable_scope`.
-- DSA: not started; ready for Tier 1.
+- DSA: Tier 1 started. `dsa/dynamic_array` is done (committed in
+  `dsa: dynamic_array`): `DynArray<T>` on `Box<[Option<T>]>` with no `Vec`,
+  `new`/`with_capacity`/`len`/`capacity`/`is_empty`/`get`/`push`/`pop`/
+  `Default`, doubling growth (0 → 1) that moves elements with `Option::take`,
+  17 tests, clippy clean, and a `//!` crate doc with the complexity table.
+  Complexity derived by hand: +1 growth is O(n²) total (Gauss sum), doubling is
+  < 2n copies, so `push` is amortized O(1), worst case O(n).
 
 ## Book checklist
 
@@ -144,6 +149,9 @@ in parentheses.
 
 - [ ] Tier 1 — Linear structures and complexity (dynamic array, hash map,
       stack, queue, ring buffer)
+  - [x] `dynamic_array`
+  - [ ] stack, queue, ring buffer
+  - [ ] hash map from scratch
 - [ ] Tier 2 — Linked structures (singly list, doubly list, skip list)
 - [ ] Tier 3 — Trees and heaps (BST, AVL, heap, trie, segment tree, k-d tree)
 - [ ] Tier 4 — Graphs (BFS/DFS, topological sort, union-find, Dijkstra, A*, MST)
@@ -182,18 +190,36 @@ in parentheses.
   shortcut. Declaring the same file twice is a common mistake.
 - Refutable vs. irrefutable patterns (introduced in Ch 6; deepened in Ch 19).
 - Lifetimes (not yet covered; will matter for image buffers later).
+- `usize` is unsigned: `0 - 1` panics in debug and wraps to `usize::MAX` in
+  release. Bounds checks must do no arithmetic: write `i >= len`, not
+  `i > len - 1` (underflow) or `i + 1 > len` (overflow at `usize::MAX`). The
+  same bug hits `x - 1` at image borders in convolution.
+- `Option::take` *moves* the value out and leaves `None`; it does not copy.
+  That is how you move a non-`Copy` `T` out of `&mut` storage.
+- Assigning to a field drops the old value at that line (`self.buf = new_buf`),
+  even though the field is still in scope.
+- Amortized O(1) is a promise about the total, not each call: one `push` can
+  still be O(n). Pre-size with `with_capacity` in real-time loops.
+- Sum of 0..n is n(n-1)/2 (pair forward + backward) → O(n²); a doubling
+  geometric sum 1 + 2 + 4 + ... < 2n → O(n).
+- Test-first habit: write the test, watch it fail, then fix. Skipped twice
+  during `dynamic_array`; a test you never saw fail may not be able to fail.
+- `cargo test` shows only compiler warnings; clippy is separate (`cargo clippy
+  -- -D warnings`). rust-analyzer now runs clippy on save.
 
 ## Next steps
 
-1. Commit `restaurant`, `backyard` and the `settings.json` registrations as
-   `rpb: ch7: packages, crates, and modules`.
-2. **DSA Tier 1 is overdue** (planned since Ch 6, still not started): run
-   `/dsa dynamic array` and build `dsa/dynamic_array`, a growable array with
-   amortized O(1) push. State the complexity before coding. Do this *before*
-   Ch 8.1 so you have built a `Vec` before you use one. It also exercises the
-   Ch 7 privacy rules (private `len`/`cap`, public methods).
-3. Ch 8 — Common Collections. After 8.1, add a tiny goal-aligned project: a
-   grayscale `Image { width, height, pixels: Vec<u8> }` in its own module with
-   a private buffer and a `histogram() -> [u32; 256]`.
-4. Start Phase 1 of `ROADMAP.md` (idiomatic Rust and tooling) once the book
+1. **Ch 8.1 — Storing Lists of Values with Vectors.** Now that you have built
+   `DynArray`, read it against your own design: compare `Vec::push`,
+   `Vec::get` (returns `Option<&T>`, like yours), indexing `v[i]` (panics), and
+   the "can't push while holding a reference" borrow error, which exists
+   because `push` may reallocate (your `grow`).
+2. Then Ch 8.2 (Strings) and 8.3 (Hash Maps) code-alongs.
+3. After 8.1, add a tiny goal-aligned project: a grayscale
+   `Image { width, height, pixels: Vec<u8> }` in its own module with a private
+   buffer, `with_capacity(width * height)`, and a `histogram() -> [u32; 256]`.
+4. DSA Tier 1 continues after Ch 8: stack and queue on top of `DynArray`, then
+   a ring buffer, then a hash map from scratch (after 8.3, so you have used
+   `HashMap` first and then build one).
+5. Start Phase 1 of `ROADMAP.md` (idiomatic Rust and tooling) once the book
    reaches Chapter 10.
