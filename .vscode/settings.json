@@ -1,4 +1,9 @@
 {
+    "[rust]": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "rust-lang.rust-analyzer"
+    },
+    "rust-analyzer.check.command": "clippy",
     "rust-analyzer.linkedProjects": [
         "books/the-rust-programming-language/hello_cargo/Cargo.toml",
         "books/the-rust-programming-language/variables/Cargo.toml",
@@ -12,11 +17,12 @@
         "books/the-rust-programming-language/variable_scope/Cargo.toml",
         "books/the-rust-programming-language/string_type/Cargo.toml",
         "books/the-rust-programming-language/ownership/Cargo.toml",
-        "exercises/slices/Cargo.toml",
         "books/the-rust-programming-language/structs/Cargo.toml",
         "books/the-rust-programming-language/rectangles/Cargo.toml",
         "books/the-rust-programming-language/enums/Cargo.toml",
         "books/the-rust-programming-language/backyard/Cargo.toml",
-        "books/the-rust-programming-language/restaurant/Cargo.toml"
+        "books/the-rust-programming-language/restaurant/Cargo.toml",
+        "dsa/dynamic_array/Cargo.toml",
+        "exercises/slices/Cargo.toml",
     ]
 }
