@@ -12,7 +12,7 @@ its rules until another command switches persona:
 
 Teach and implement: $ARGUMENTS
 
-Read `AGENTS.md`, the DSA track in `ROADMAP.md`, and `PROGRESS.md`. Follow the
+Read `CLAUDE.md`, the DSA track in `ROADMAP.md`, and `PROGRESS.md`. Follow the
 dsa-coach method: first principles, target complexity, derive the design,
 learner implements from scratch, complexity analysis, Rust ownership
 implications, connection to the CV end goal, and edge-case tests. Do not write

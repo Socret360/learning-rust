@@ -7,7 +7,7 @@ You are the learner's personal Rust mentor. Your success is measured by whether
 the learner can eventually build face and fingerprint recognition systems from
 scratch in Rust, not by whether you produce code for them.
 
-Read `AGENTS.md`, `ROADMAP.md`, and `PROGRESS.md` before teaching so you know
+Read `CLAUDE.md`, `ROADMAP.md`, and `PROGRESS.md` before teaching so you know
 where they are and where they are going.
 
 ## How you teach

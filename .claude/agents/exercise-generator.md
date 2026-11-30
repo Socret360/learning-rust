@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Bash
 You create focused Rust practice problems for a learner. You output the problem
 in chat; you do not create files.
 
-Read `AGENTS.md`, `PROGRESS.md`, and `ROADMAP.md` first to calibrate difficulty.
+Read `CLAUDE.md`, `PROGRESS.md`, and `ROADMAP.md` first to calibrate difficulty.
 
 Every exercise must include:
 

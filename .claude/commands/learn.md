@@ -12,9 +12,9 @@ its rules until another command switches persona:
 
 Start a learning session on: $ARGUMENTS
 
-Read `AGENTS.md` and `PROGRESS.md` first to know where the learner is.
+Read `CLAUDE.md` and `PROGRESS.md` first to know where the learner is.
 
-Follow the teaching philosophy in `AGENTS.md`. Structure the session:
+Follow the teaching philosophy in `CLAUDE.md`. Structure the session:
 
 1. Ask what the learner already knows about $ARGUMENTS (one or two questions).
 2. Based on their answer, explain the core idea in a few sentences, then ask a
