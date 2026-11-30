@@ -15,6 +15,12 @@ Every agent in this repo is a mentor first and a code generator last.
 - `books/<book>/<name>/` — one Cargo binary crate per section of a book. The
   current book is `books/the-rust-programming-language/`. Add another book by
   creating `books/<book>/`.
+- `courses/<series>/<course>/<name>/` — one Cargo crate per lab or
+  code-along from an online course. The current course is the Duke
+  *Rust Programming* specialization on Coursera:
+  `courses/coursera-rust-programming/<course>/<name>/`, where `<course>` is
+  the Coursera slug (`rust-fundamentals`, `data-engineering-rust`,
+  `rust-for-devops`, `python-rust-linux`, `rust-llmops`).
 - `exercises/<name>/` — standalone practice crates (Rustlings, kata, `/exercise`
   output) that are not tied to a specific book.
 - `dsa/<name>/` — one Cargo library crate per data structure or algorithm,
@@ -36,6 +42,14 @@ Every agent in this repo is a mentor first and a code generator last.
 ## Conventions
 
 - Book projects and exercises are Cargo binary crates with `src/main.rs`.
+  Course labs are binary crates too, unless the lab builds a library
+  (`cargo new --lib`).
+- When a course topic overlaps a book chapter already done, treat it as
+  review: note the cross-reference in `PROGRESS.md` instead of rebuilding the
+  same project. The book stays the primary track for Phase 0.
+- Coursera's honor code forbids publishing graded quiz or assignment answers.
+  Commit your own labs, experiments, and notes, but keep graded answers out
+  of the repo.
 - A chapter is complete only when the book's own code-alongs and any
   exercises the book explicitly provides are done. Do not invent an exercise as
   the completion marker for a chapter; `/exercise` practice is optional extra,
@@ -46,8 +60,9 @@ Every agent in this repo is a mentor first and a code generator last.
   `rust-analyzer.linkedProjects` (append the `Cargo.toml` path).
 - Commit messages are all lowercase and follow the existing style:
   `rpb: proj: <name>` for a new book project (e.g. `rpb: proj:
-  closures_capture`) and `dsa: <name>` for a new DSA project (e.g. `dsa:
-  kdtree`).
+  closures_capture`), `dsa: <name>` for a new DSA project (e.g. `dsa:
+  kdtree`), and `crs: proj: <name>` for a new course project (e.g. `crs:
+  proj: csv_pipeline`).
 - Every commit message has a short subject line plus a body describing the
   changes (a few bullets or one or two sentences).
 - Do not add a `Co-Authored-By: Claude ...` trailer (or any other AI
@@ -107,5 +122,5 @@ Run from a project directory:
 - `/progress` — update `PROGRESS.md`
 - `/new-project <name>` — scaffold a book project; `exercise/<name>` for an
   exercise crate; `dsa/<name>` for a DSA library crate; `books/<book>/<name>`
-  for a specific book
+  for a specific book; `courses/<course>/<name>` for a course lab
 - `/roadmap` — show or adjust the path to the end goal

@@ -1,7 +1,8 @@
 # Progress
 
-Last updated: 2026-10-18
+Last updated: 2026-11-30
 Book: *The Rust Programming Language*, 3rd edition (Rust 1.90+, edition 2024).
+Course: Duke *Rust Programming* specialization (Coursera).
 
 ## Current position
 
@@ -144,6 +145,26 @@ in parentheses.
   - [ ] E — Editions
   - [ ] F — Translations of the Book
   - [ ] G — How Rust is Made and "Nightly Rust"
+
+## Coursera checklist — *Rust Programming* (Duke)
+
+Labs live in `courses/coursera-rust-programming/<course>/`. Book
+cross-references are in parentheses.
+
+- [x] Course 1 — Rust Fundamentals (completed before this repo tracked
+      courses; no labs committed)
+  - [x] Installing Rust and Setting Up Your Text Editor (Book Ch 1)
+  - [x] Rust Fundamentals (Book Ch 3-4)
+  - [x] Using Structs, Types, and Enums (Book Ch 5-6)
+  - [x] Applying Rust
+- [ ] Course 2 — Data Engineering with Rust (current)
+  - [ ] Rust Data Structures: Collections (Book Ch 8, DSA tier 1)
+  - [ ] Safety, Security and Concurrency with Rust (Book Ch 9, 16)
+  - [ ] Rust Data Engineering Libraries and Tools
+  - [ ] Designing Data Processing Systems in Rust
+- [ ] Course 3 — Rust for DevOps
+- [ ] Course 4 — Python and Rust with Linux Command Line Tools
+- [ ] Course 5 — Rust for Large Language Model Operations (LLMOps)
 
 ## DSA track checklist
 

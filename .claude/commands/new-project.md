@@ -1,6 +1,6 @@
 ---
-description: Scaffold a book project, exercise, or DSA library crate and register it.
-argument-hint: <name> | exercise/<name> | dsa/<name> | books/<book>/<name>
+description: Scaffold a book project, course lab, exercise, or DSA library crate and register it.
+argument-hint: <name> | exercise/<name> | dsa/<name> | books/<book>/<name> | courses/<course>/<name>
 ---
 
 Scaffold a new project: $ARGUMENTS
@@ -26,6 +26,14 @@ Choose the target by the argument prefix:
   2. Append `books/<book>/<name>/Cargo.toml` to `rust-analyzer.linkedProjects`.
   3. Leave `src/main.rs` as the default hello world plus a `// TODO:` comment
      naming the section. Do not write learner code.
+- `courses/<course>/<name>` — a lab for an online course. `<course>` is the
+  Coursera course slug under `courses/coursera-rust-programming/` (e.g.
+  `courses/data-engineering-rust/csv_pipeline` →
+  `courses/coursera-rust-programming/data-engineering-rust/csv_pipeline`):
+  1. Run `cargo new` at that path (add `--lib` if the lab builds a library).
+  2. Append its `Cargo.toml` path to `rust-analyzer.linkedProjects`.
+  3. Leave `src/main.rs` (or `src/lib.rs`) as the default plus a `// TODO:`
+     comment naming the course module and lab. Do not write learner code.
 - anything else (a bare `<name>`) — a project for the current book,
   `books/the-rust-programming-language`:
   1. Run `cargo new books/the-rust-programming-language/<name>`.

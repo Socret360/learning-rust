@@ -88,6 +88,25 @@ Projects live in `dsa/<name>/` as library crates with tests.
 - `kdtree` — build and nearest-neighbor query, benchmarked against brute force
 - `dp_kit` — classic DP problems with tests
 
+## Parallel track — Coursera *Rust Programming* (Duke)
+
+A second source that runs alongside the book. Labs live in
+`courses/coursera-rust-programming/<course>/<name>/`. The book remains the
+primary Phase 0 track; the course adds breadth and applied practice. Where the
+two overlap, do the book's version and use the course as review.
+
+| # | Course | Feeds | Value for the end goal |
+|---|--------|-------|------------------------|
+| 1 | Rust Fundamentals | Phase 0 | Reinforces book Ch 1-6. Done. |
+| 2 | Data Engineering with Rust | Phase 0 (Ch 8, 16), Phases 1-2 | High: collections, concurrency, `rayon`, data pipelines. Same muscles as batch image processing. |
+| 3 | Rust for DevOps | Phase 1, Phase 8 (packaging) | Low-medium: tooling, CI, deployment. |
+| 4 | Python and Rust with Linux Command Line Tools | Phase 1, Phase 8 | Medium: CLIs and PyO3 bindings. Useful later for exposing a Rust CV pipeline to Python. |
+| 5 | Rust for LLMOps | Phases 5 and 8 | Medium: ML inference crates (e.g. `candle`) as a preview. Build the Phase 5 tensor and autograd by hand before relying on them. |
+
+Rule: when a course lab reaches for a crate that replaces something on this
+roadmap (a collection, a tensor, a thread pool), finish the lab with the
+crate, then note it as a later "build it by hand" target.
+
 ## Phase 1 — Idiomatic Rust and tooling
 
 - `cargo` workspaces, features, profiles
