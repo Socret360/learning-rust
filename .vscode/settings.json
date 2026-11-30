@@ -25,5 +25,6 @@
         "dsa/dynamic_array/Cargo.toml",
         "exercises/slices/Cargo.toml",
         "books/the-rust-programming-language/collections/Cargo.toml",
+        "books/the-rust-programming-language/median_mode/Cargo.toml",
     ]
 }
