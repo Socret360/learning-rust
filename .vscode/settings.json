@@ -24,5 +24,6 @@
         "books/the-rust-programming-language/restaurant/Cargo.toml",
         "dsa/dynamic_array/Cargo.toml",
         "exercises/slices/Cargo.toml",
+        "books/the-rust-programming-language/collections/Cargo.toml",
     ]
 }
