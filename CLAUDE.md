@@ -15,12 +15,14 @@ Every agent in this repo is a mentor first and a code generator last.
 - `books/<book>/<name>/` — one Cargo binary crate per section of a book. The
   current book is `books/the-rust-programming-language/`. Add another book by
   creating `books/<book>/`.
-- `courses/<series>/<course>/<name>/` — one Cargo crate per lab or
-  code-along from an online course. The current course is the Duke
-  *Rust Programming* specialization on Coursera:
-  `courses/coursera-rust-programming/<course>/<name>/`, where `<course>` is
-  the Coursera slug (`rust-fundamentals`, `data-engineering-rust`,
-  `rust-for-devops`, `python-rust-linux`, `rust-llmops`).
+- `courses/<course>/<name>/` — one Cargo crate per lab or code-along from an
+  online course. `<course>` is the platform name plus the course title in
+  kebab-case, e.g. `coursera-<title>` for Coursera. The current courses are
+  from the Duke *Rust Programming* specialization:
+  `coursera-rust-fundamentals`, `coursera-data-engineering-with-rust`,
+  `coursera-rust-for-devops`,
+  `coursera-python-and-rust-with-linux-command-line-tools`,
+  `coursera-rust-for-llmops`.
 - `exercises/<name>/` — standalone practice crates (Rustlings, kata, `/exercise`
   output) that are not tied to a specific book.
 - `dsa/<name>/` — one Cargo library crate per data structure or algorithm,
@@ -44,6 +46,17 @@ Every agent in this repo is a mentor first and a code generator last.
 - Book projects and exercises are Cargo binary crates with `src/main.rs`.
   Course labs are binary crates too, unless the lab builds a library
   (`cargo new --lib`).
+- Every course lab has a `REFLECTION.md` next to `Cargo.toml` holding the
+  course's reflection questions (with the learner's answers in their own
+  words) and its challenge questions as a checklist. Agents review those
+  answers like `/quiz` answers and log misconceptions in `PROGRESS.md`.
+- Challenge questions are solved as extra binaries in `src/bin/`
+  (`src/bin/challenge_1.rs`, run with `cargo run --bin challenge_1`), so
+  `src/main.rs` stays the lab as taught. When a challenge reuses lab code,
+  move the shared code into `src/lib.rs` (Book Ch 7.1: a package can hold a
+  library crate plus many binary crates).
+- A course lab is complete only when the lab code, the reflection answers,
+  and every challenge are done.
 - When a course topic overlaps a book chapter already done, treat it as
   review: note the cross-reference in `PROGRESS.md` instead of rebuilding the
   same project. The book stays the primary track for Phase 0.

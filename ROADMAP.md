@@ -91,7 +91,7 @@ Projects live in `dsa/<name>/` as library crates with tests.
 ## Parallel track — Coursera *Rust Programming* (Duke)
 
 A second source that runs alongside the book. Labs live in
-`courses/coursera-rust-programming/<course>/<name>/`. The book remains the
+`courses/coursera-<course>/<name>/`. The book remains the
 primary Phase 0 track; the course adds breadth and applied practice. Where the
 two overlap, do the book's version and use the course as review.
 

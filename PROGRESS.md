@@ -148,8 +148,9 @@ in parentheses.
 
 ## Coursera checklist — *Rust Programming* (Duke)
 
-Labs live in `courses/coursera-rust-programming/<course>/`. Book
-cross-references are in parentheses.
+Labs live in `courses/coursera-<course>/<lab>/`. Book
+cross-references are in parentheses. A lab is checked off only when its code,
+its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
 
 - [x] Course 1 — Rust Fundamentals (completed before this repo tracked
       courses; no labs committed)
@@ -159,6 +160,7 @@ cross-references are in parentheses.
   - [x] Applying Rust
 - [ ] Course 2 — Data Engineering with Rust (current)
   - [ ] Rust Data Structures: Collections (Book Ch 8, DSA tier 1)
+    - [ ] `vector_fruit_salad`
   - [ ] Safety, Security and Concurrency with Rust (Book Ch 9, 16)
   - [ ] Rust Data Engineering Libraries and Tools
   - [ ] Designing Data Processing Systems in Rust
