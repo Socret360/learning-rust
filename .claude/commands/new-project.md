@@ -54,9 +54,24 @@ Choose the target by the argument prefix:
 
      ## Reflection questions
 
+     Each answer is the back-and-forth with my mentor: my first answer, the
+     feedback, any follow-up questions and my replies, then the final answer.
+
      ### 1. <question>
 
-     <answer in your own words>
+     **My first answer**
+
+     > <answer in your own words>
+
+     **Feedback:** <filled in after review>
+
+     **Follow-up:** <question, if any; repeat with each reply>
+
+     **My reply:** <verbatim>
+
+     **Final answer**
+
+     <short consolidated answer>
 
      ## Challenge questions
 

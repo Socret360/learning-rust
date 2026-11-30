@@ -47,9 +47,14 @@ Every agent in this repo is a mentor first and a code generator last.
   Course labs are binary crates too, unless the lab builds a library
   (`cargo new --lib`).
 - Every course lab has a `REFLECTION.md` next to `Cargo.toml` holding the
-  course's reflection questions (with the learner's answers in their own
-  words) and its challenge questions as a checklist. Agents review those
-  answers like `/quiz` answers and log misconceptions in `PROGRESS.md`.
+  course's reflection questions and its challenge questions as a checklist.
+  The learner writes a first answer in their own words; agents review it like
+  a `/quiz` answer and log misconceptions in `PROGRESS.md`. Each answer is
+  then recorded as the full exchange, in order: **My first answer** (verbatim,
+  quoted), **Feedback**, each **Follow-up** with **My reply** (verbatim,
+  including pasted compiler output), and a short **Final answer**. Record only
+  what was actually said; never invent replies or rewrite the learner's
+  words. See `vector_fruit_salad/REFLECTION.md` for the reference example.
 - Challenge questions are solved as extra binaries in `src/bin/`
   (`src/bin/challenge_1.rs`, run with `cargo run --bin challenge_1`), so
   `src/main.rs` stays the lab as taught. When a challenge reuses lab code,
