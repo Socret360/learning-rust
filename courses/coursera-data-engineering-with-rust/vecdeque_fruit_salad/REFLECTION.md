@@ -138,9 +138,9 @@ Each challenge is a binary in `src/bin/`; run with
 
 - [x] 1. Modify the program to allow the user to add fruits to either end of
       the queue after shuffling. → `src/bin/challenge_1.rs`
-- [ ] 2. The `SliceRandom` trait provides a method
+- [x] 2. The `SliceRandom` trait provides a method
       `choose(&self, rng: &R) -> Option<&T>`. Use it to select a random fruit
       from the salad. → `src/bin/challenge_2.rs`
-- [ ] 3. Adjust the program to remove a fruit from either end of the queue,
+- [x] 3. Adjust the program to remove a fruit from either end of the queue,
       displaying the name of the removed fruit and the state of the queue
       afterwards. → `src/bin/challenge_3.rs`
