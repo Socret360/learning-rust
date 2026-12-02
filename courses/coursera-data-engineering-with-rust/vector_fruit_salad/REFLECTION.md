@@ -125,11 +125,11 @@ a trailing comma and the output would have no newline.
 Each challenge is a binary in `src/bin/`; run with
 `cargo run --bin challenge_<n>`.
 
-- [ ] 1. Modify the program to accept fruits from the user and then add them
+- [x] 1. Modify the program to accept fruits from the user and then add them
       to the fruit salad. → `src/bin/challenge_1.rs`
-- [ ] 2. The `SliceRandom` trait provides a method
+- [x] 2. The `SliceRandom` trait provides a method
       `choose(&self, rng: &R) -> Option<&T>`. Use it to select a random fruit
       from the salad. → `src/bin/challenge_2.rs`
-- [ ] 3. Create a feature in the program to add a specific number of random
+- [x] 3. Create a feature in the program to add a specific number of random
       fruits (selected from a predefined list) to the salad.
       → `src/bin/challenge_3.rs`
