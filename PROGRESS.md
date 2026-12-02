@@ -1,12 +1,26 @@
 # Progress
 
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 Book: *The Rust Programming Language*, 3rd edition (Rust 1.90+, edition 2024).
 Course: Duke *Rust Programming* specialization (Coursera).
 
 ## Current position
 
-- Reading: **Ch 8 — Common Collections** (Ch 7 complete).
+- Reading: **Ch 8 — Common Collections**. All three sections' code-alongs
+  are done in `collections` (Vec, String, HashMap; committed in `rpb: proj:
+  collections`). Of the three end-of-chapter exercises, `median_mode` is done
+  (sort a `&mut` slice, average the middle pair, mode via the `entry` API, both
+  return `Option` for empty input; committed). `pig_latin` and `employees` are
+  scaffolded only (TODO stubs, not committed). Ch 8 closes when both are done.
+- Coursera Course 2: `vector_fruit_salad` is complete. Lab committed; all three
+  `REFLECTION.md` answers recorded; challenges 1-3 done in `src/bin/` and
+  clippy clean, **not yet committed**. Challenge 1: comma-separated user input
+  via `split(',').map(|s| s.trim()).filter(|s| !s.is_empty())` into
+  `extend` (zero-copy `&str` borrows of the input). Challenge 2: `choose` with
+  `match` on `Option<&&str>`, binding without `mut` because `choose` takes
+  `&self`. Challenge 3: `choose_multiple` from a pool into the salad, then
+  `shuffle`, and invalid input handled with `match` + `return` instead of a
+  panic.
 - Ch 7 code-alongs are done in `restaurant` (library crate + binary in one
   package; `mod` tree, `pub` on structs vs enums, `crate::`/`super::` paths,
   `use`, and `front_of_house` split into `front_of_house.rs` +
@@ -65,10 +79,12 @@ in parentheses.
   - [x] Paths for Referring to an Item in the Module Tree
   - [x] Bringing Paths Into Scope with the `use` Keyword
   - [x] Separating Modules into Different Files
-- [ ] Ch 8 — Common Collections
-  - [ ] Storing Lists of Values with Vectors
-  - [ ] Storing UTF-8 Encoded Text with Strings
-  - [ ] Storing Keys with Associated Values in Hash Maps
+- [ ] Ch 8 — Common Collections (`collections`; exercises: `median_mode`,
+      `pig_latin`, `employees`)
+  - [x] Storing Lists of Values with Vectors
+  - [x] Storing UTF-8 Encoded Text with Strings
+  - [x] Storing Keys with Associated Values in Hash Maps
+  - [ ] Exercises: [x] median/mode, [ ] Pig Latin, [ ] employees
 - [ ] Ch 9 — Error Handling
   - [ ] Unrecoverable Errors with `panic!`
   - [ ] Recoverable Errors with `Result`
@@ -160,7 +176,7 @@ its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
   - [x] Applying Rust
 - [ ] Course 2 — Data Engineering with Rust (current)
   - [ ] Rust Data Structures: Collections (Book Ch 8, DSA tier 1)
-    - [ ] `vector_fruit_salad`
+    - [x] `vector_fruit_salad` (lab, reflection, challenges 1-3)
   - [ ] Safety, Security and Concurrency with Rust (Book Ch 9, 16)
   - [ ] Rust Data Engineering Libraries and Tools
   - [ ] Designing Data Processing Systems in Rust
@@ -227,22 +243,47 @@ its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
   geometric sum 1 + 2 + 4 + ... < 2n → O(n).
 - Test-first habit: write the test, watch it fail, then fix. Skipped twice
   during `dynamic_array`; a test you never saw fail may not be able to fail.
+- `read_line` keeps the trailing `\n`: always `trim()` before using or
+  parsing input. `trim()` returns a borrowed `&str`; `.to_string()` after it
+  allocates a copy you often don't need.
+- `filter`'s predicate gets `&Self::Item` (so `&&str` after a `map` to `&str`),
+  but `filter` *yields* the owned `Self::Item`. It borrows only so it still
+  owns the item to pass on when the answer is `true`. (Misconception this
+  session: thought `filter` yields references.) Method calls auto-deref
+  through `&&str`; `Display` does too.
+- `[T; N]` and `[T]` are distinct types. There is no inheritance; `&[T; N]`
+  *coerces* to the fat pointer `&[T]` (ptr + len), and `Vec<T>` reaches slice
+  methods via `Deref<Target = [T]>`. Write image/pixel functions over `&[T]`.
+  (Misconception this session: "they extend the same slice type".)
+- Method receivers drive `mut`: `shuffle(&mut self)` needs `let mut`,
+  `choose(&self)` doesn't. Read the signature to know whether a call writes.
+- `panic!` inside an `Err` arm is just `expect` with extra steps. Bad user
+  input is recoverable: return early or fall back to a default (Ch 9.3).
+  Open question: why does an arm ending in `return;` type-check as `usize`?
+  (Never type `!`.)
+- `Vec<T>` also implements `Extend<&T>` when `T: Copy`, so
+  `extend(Vec<&&str>)` works on a `Vec<&str>` without `copied()`.
 - `cargo test` shows only compiler warnings; clippy is separate (`cargo clippy
   -- -D warnings`). rust-analyzer now runs clippy on save.
 
 ## Next steps
 
-1. **Ch 8.1 — Storing Lists of Values with Vectors.** Now that you have built
-   `DynArray`, read it against your own design: compare `Vec::push`,
-   `Vec::get` (returns `Option<&T>`, like yours), indexing `v[i]` (panics), and
-   the "can't push while holding a reference" borrow error, which exists
-   because `push` may reallocate (your `grow`).
-2. Then Ch 8.2 (Strings) and 8.3 (Hash Maps) code-alongs.
-3. After 8.1, add a tiny goal-aligned project: a grayscale
-   `Image { width, height, pixels: Vec<u8> }` in its own module with a private
-   buffer, `with_capacity(width * height)`, and a `histogram() -> [u32; 256]`.
+1. **Commit `vector_fruit_salad` challenges 1-3** (`crs:` style). Then
+   finish **Ch 8 exercises**: `pig_latin` (UTF-8: why `s[0]` is illegal, and
+   `chars()` vs bytes; the same "index vs. data layout" issue as pixel
+   strides) and `employees` (`HashMap<String, Vec<String>>`, the `entry` API,
+   sorted output). That closes Ch 8.
+2. **Ch 9 — Error Handling.** You already met its core question in challenge 3
+   (panic vs. recoverable input). Read 9.2 with an eye on `?` and on returning
+   `Result` from `main`; then retrofit `challenge_3` mentally.
+3. **Goal-aligned side project after Ch 8** (unchanged): a grayscale
+   `Image { width, height, pixels: Vec<u8> }` with a private buffer and a
+   `histogram() -> [u32; 256]`, functions taking `&[u8]`. Later "build it by
+   hand" target from the lab's `rand` use: Fisher-Yates `shuffle` and
+   sampling without replacement over your own xorshift PRNG, which is exactly
+   what RANSAC needs in Phase 4.
 4. DSA Tier 1 continues after Ch 8: stack and queue on top of `DynArray`, then
-   a ring buffer, then a hash map from scratch (after 8.3, so you have used
-   `HashMap` first and then build one).
+   a ring buffer, then a hash map from scratch (after `employees`, so you have
+   used `HashMap` first and then build one).
 5. Start Phase 1 of `ROADMAP.md` (idiomatic Rust and tooling) once the book
    reaches Chapter 10.
