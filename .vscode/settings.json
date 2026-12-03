@@ -26,6 +26,7 @@
         "exercises/slices/Cargo.toml",
         "books/the-rust-programming-language/collections/Cargo.toml",
         "books/the-rust-programming-language/median_mode/Cargo.toml",
+        "books/the-rust-programming-language/pig_latin/Cargo.toml",
         "courses/coursera-data-engineering-with-rust/vector_fruit_salad/Cargo.toml",
         "courses/coursera-data-engineering-with-rust/vecdeque_fruit_salad/Cargo.toml",
     ]
