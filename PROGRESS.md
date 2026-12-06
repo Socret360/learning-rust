@@ -227,6 +227,11 @@ its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
   module tree.
 - `mod foo;` *declares* a module once (in the parent); `use` only creates a
   shortcut. Declaring the same file twice is a common mistake.
+- Linked list costs: "insert in the middle" is O(n) total (p hops to get
+  there), not O(1). The O(1) splice only wins when you already hold the node
+  (LRU cache, cursor). `LinkedList::append` is O(1) (tail pointer) and
+  `Vec::append` is O(m) (copies `other`'s elements). I first had these
+  backwards (`linked_list_fruit_salad` Q2).
 - Refutable vs. irrefutable patterns (introduced in Ch 6; deepened in Ch 19).
 - Lifetimes (not yet covered; will matter for image buffers later).
 - `usize` is unsigned: `0 - 1` panics in debug and wraps to `usize::MAX` in

@@ -29,5 +29,6 @@
         "books/the-rust-programming-language/pig_latin/Cargo.toml",
         "courses/coursera-data-engineering-with-rust/vector_fruit_salad/Cargo.toml",
         "courses/coursera-data-engineering-with-rust/vecdeque_fruit_salad/Cargo.toml",
+        "courses/coursera-data-engineering-with-rust/linked_list_fruit_salad/Cargo.toml",
     ]
 }
