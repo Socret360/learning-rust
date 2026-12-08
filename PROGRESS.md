@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-02
+Last updated: 2026-12-08
 Book: *The Rust Programming Language*, 3rd edition (Rust 1.90+, edition 2024).
 Course: Duke *Rust Programming* specialization (Coursera).
 
@@ -10,11 +10,37 @@ Course: Duke *Rust Programming* specialization (Coursera).
   are done in `collections` (Vec, String, HashMap; committed in `rpb: proj:
   collections`). Of the three end-of-chapter exercises, `median_mode` is done
   (sort a `&mut` slice, average the middle pair, mode via the `entry` API, both
-  return `Option` for empty input; committed). `pig_latin` and `employees` are
-  scaffolded only (TODO stubs, not committed). Ch 8 closes when both are done.
+  return `Option` for empty input; committed). `pig_latin` is done (committed
+  in `rpb: proj: pig_latin`): first char via a `chars()` iterator, the rest via
+  `as_str()`, so slicing stays on UTF-8 boundaries; `split_whitespace` + `map`
+  + `join` per line; case-insensitive vowel check; empty word → empty string.
+  `employees` is scaffolded only (TODO stub, not committed). Ch 8 closes when
+  it is done.
+- Coursera Course 2: `linked_list_fruit_salad` is complete (lab, reflection,
+  and challenge 1 committed in `crs: proj: linked_list_fruit_salad`;
+  challenges 2-3 done 2026-12-08). Challenge 2: a `LinkedList` can never
+  give a `&[T]` (no contiguous memory), so `SliceRandom::choose` is out;
+  used `IteratorRandom::choose` on `iter()` (O(n) time, O(1) space, borrows
+  instead of consuming), with the empty case handled by `return` instead of
+  `panic!`. Challenge 3: remove at index `k` via `split_off(k)` →
+  `pop_front()` on the tail → `append`, O(min(k, n − k)); bounds check
+  `num >= len` with no arithmetic; dropped a redundant `index == 0` branch
+  after reading that std already makes `split_off(0)` and `append` onto an
+  empty list O(1).
+- Coursera Course 2: `vecdeque_fruit_salad` is complete (committed in
+  `crs: proj: vecdeque_fruit_salad` and `crs: vecdeque_fruit_salad:
+  challenges 2-3`). Lab: shuffle via a `Vec` round trip, then pin Pomegranate
+  to the front and Fig, Cherry to the back. Reflection: VecDeque as a ring
+  buffer (O(1) indexing via `(head + i) % cap`, contents may wrap into two
+  slices), why `shuffle` needs one contiguous `[T]`, `make_contiguous`
+  borrowing vs `From` moving, and why the pushes come after the shuffle.
+  Challenge 1: `front <fruit>` / `back <fruit>` lines parsed with
+  `split_once`, stored as owned `String`s. Challenge 2: `choose` on
+  `make_contiguous()`. Challenge 3: pop from either end with a
+  `print_salad(&VecDeque<String>)` helper, reporting an empty queue.
 - Coursera Course 2: `vector_fruit_salad` is complete. Lab committed; all three
-  `REFLECTION.md` answers recorded; challenges 1-3 done in `src/bin/` and
-  clippy clean, **not yet committed**. Challenge 1: comma-separated user input
+  `REFLECTION.md` answers recorded; challenges 1-3 done in `src/bin/`, clippy
+  clean, and committed (`crs: vector_fruit_salad: challenges 1-3`). Challenge 1: comma-separated user input
   via `split(',').map(|s| s.trim()).filter(|s| !s.is_empty())` into
   `extend` (zero-copy `&str` borrows of the input). Challenge 2: `choose` with
   `match` on `Option<&&str>`, binding without `mut` because `choose` takes
@@ -84,7 +110,7 @@ in parentheses.
   - [x] Storing Lists of Values with Vectors
   - [x] Storing UTF-8 Encoded Text with Strings
   - [x] Storing Keys with Associated Values in Hash Maps
-  - [ ] Exercises: [x] median/mode, [ ] Pig Latin, [ ] employees
+  - [ ] Exercises: [x] median/mode, [x] Pig Latin, [ ] employees
 - [ ] Ch 9 — Error Handling
   - [ ] Unrecoverable Errors with `panic!`
   - [ ] Recoverable Errors with `Result`
@@ -177,6 +203,8 @@ its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
 - [ ] Course 2 — Data Engineering with Rust (current)
   - [ ] Rust Data Structures: Collections (Book Ch 8, DSA tier 1)
     - [x] `vector_fruit_salad` (lab, reflection, challenges 1-3)
+    - [x] `vecdeque_fruit_salad` (lab, reflection, challenges 1-3)
+    - [x] `linked_list_fruit_salad` (lab, reflection, challenges 1-3)
   - [ ] Safety, Security and Concurrency with Rust (Book Ch 9, 16)
   - [ ] Rust Data Engineering Libraries and Tools
   - [ ] Designing Data Processing Systems in Rust
@@ -198,6 +226,14 @@ its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
       backtracking, DP)
 - [ ] Tier 6 — Goal-aligned structures (spatial hashing, integral images, LRU,
       bloom filter)
+
+## Advent of Code checklist
+
+Days live in `exercises/aoc_<year>_day_<NN>/`; each input is `input.txt`
+(gitignored). Note the main technique each day used.
+
+- [ ] 2026 (started 2026-12-04)
+  - [ ] Day 01 (`aoc_2026_day_01`) — scaffolded
 
 ## Concepts to review
 
@@ -232,6 +268,22 @@ its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
   (LRU cache, cursor). `LinkedList::append` is O(1) (tail pointer) and
   `Vec::append` is O(m) (copies `other`'s elements). I first had these
   backwards (`linked_list_fruit_salad` Q2).
+- `into_iter()` *moves* (consumes the collection), it does not copy. Using the
+  list afterward is `E0382`. Moving a `&str` or a `Vec<u8>` moves a pointer
+  and length, never the bytes. (Misconception in `linked_list_fruit_salad`
+  challenge 2: "`into_iter().choose()` copies the elements".)
+- Random access needs pointer arithmetic: `Vec` finds element `k` at
+  `base + k * size_of::<T>()`, while a list follows `k` `next` pointers. Same
+  formula as pixel `(y * width + x) * channels` in a flat image buffer.
+- An underflowing subtraction only panics if it *runs*: `len() - 1` inside a
+  `for` over an empty list is dead code (zero iterations). Moving it out of
+  the loop, or into an error message, makes it live. (Misconception: said the
+  loop would panic on an empty list.)
+- `split_off(at)` returns `[at, len)`, so the element at `at` is the tail's
+  head. First sketch used `split_off(k - 1)` (off by one, underflows at 0).
+- Check that a special case is actually cheaper (std source or a benchmark)
+  before adding it. The `index == 0` branch saved nothing and its message
+  had already drifted (`removed` vs `removed:`).
 - Refutable vs. irrefutable patterns (introduced in Ch 6; deepened in Ch 19).
 - Lifetimes (not yet covered; will matter for image buffers later).
 - `usize` is unsigned: `0 - 1` panics in debug and wraps to `usize::MAX` in
@@ -264,31 +316,40 @@ its `REFLECTION.md` answers, and every challenge in `src/bin/` are done.
   `choose(&self)` doesn't. Read the signature to know whether a call writes.
 - `panic!` inside an `Err` arm is just `expect` with extra steps. Bad user
   input is recoverable: return early or fall back to a default (Ch 9.3).
-  Open question: why does an arm ending in `return;` type-check as `usize`?
-  (Never type `!`.)
+  Resolved 2026-12-08: an arm ending in `return;` type-checks as any type
+  because `return` has the never type `!`, which coerces to every type
+  (control leaves before a value is needed). Same for `panic!`, `break`,
+  `continue`, `loop {}` (Book Ch 20.3).
 - `Vec<T>` also implements `Extend<&T>` when `T: Copy`, so
   `extend(Vec<&&str>)` works on a `Vec<&str>` without `copied()`.
 - `cargo test` shows only compiler warnings; clippy is separate (`cargo clippy
   -- -D warnings`). rust-analyzer now runs clippy on save.
+- Every collection can do every operation; the question is the cost. `Vec`
+  *can* insert at the front (`insert(0, x)`), it just shifts all n elements,
+  O(n). (Misconception in the VecDeque reflection: "a Vec can't push to the
+  front".) A `VecDeque` writes at `head - 1` with wraparound, O(1).
+- A ring buffer is one allocation, but its *contents* can wrap into two
+  pieces (`as_slices`). Slice-only APIs like `shuffle` need
+  `make_contiguous()` (borrows `&mut self`, may move elements, O(n)) or a
+  `Vec::from` round trip (moves ownership twice). Same issue as a padded or
+  cropped image whose rows aren't one contiguous `[u8]`.
 
 ## Next steps
 
-1. **Commit `vector_fruit_salad` challenges 1-3** (`crs:` style). Then
-   finish **Ch 8 exercises**: `pig_latin` (UTF-8: why `s[0]` is illegal, and
-   `chars()` vs bytes; the same "index vs. data layout" issue as pixel
-   strides) and `employees` (`HashMap<String, Vec<String>>`, the `entry` API,
-   sorted output). That closes Ch 8.
-2. **Ch 9 — Error Handling.** You already met its core question in challenge 3
-   (panic vs. recoverable input). Read 9.2 with an eye on `?` and on returning
-   `Result` from `main`; then retrofit `challenge_3` mentally.
-3. **Goal-aligned side project after Ch 8** (unchanged): a grayscale
-   `Image { width, height, pixels: Vec<u8> }` with a private buffer and a
-   `histogram() -> [u32; 256]`, functions taking `&[u8]`. Later "build it by
-   hand" target from the lab's `rand` use: Fisher-Yates `shuffle` and
-   sampling without replacement over your own xorshift PRNG, which is exactly
-   what RANSAC needs in Phase 4.
-4. DSA Tier 1 continues after Ch 8: stack and queue on top of `DynArray`, then
-   a ring buffer, then a hash map from scratch (after `employees`, so you have
-   used `HashMap` first and then build one).
-5. Start Phase 1 of `ROADMAP.md` (idiomatic Rust and tooling) once the book
-   reaches Chapter 10.
+1. **Commit `linked_list_fruit_salad` challenges 2-3** (tick both boxes in
+   `REFLECTION.md` first). If Course 2 has another Collections lab, scaffold
+   it with `/new-project courses/coursera-data-engineering-with-rust/<lab>`.
+2. **Finish `employees`** (`HashMap<String, Vec<String>>`, the `entry` API,
+   sorted output). That closes Ch 8 and unlocks the hash-map-from-scratch DSA
+   step. Then **Ch 9 — Error Handling**: read 9.2 with an eye on `?` and on
+   returning `Result` from `main`, then retrofit challenge 3's `match` +
+   `return` input handling mentally.
+3. **`dsa/ring_buffer`** (DSA Tier 1): you reasoned out `head` + wraparound
+   in the VecDeque reflection; build it on `Box<[Option<T>]>` like
+   `DynArray`, complexity table first. Stack and queue on `DynArray`, then a
+   hash map from scratch after `employees`.
+
+Later (unchanged): the grayscale `Image` + `histogram()` side project after
+Ch 8, Fisher-Yates over your own xorshift PRNG (RANSAC prep), Phase 1 of
+`ROADMAP.md` at Ch 10, and Advent of Code 2026 Day 01 when you have time
+(open question: read `input.txt` at run time vs. embed at compile time).
