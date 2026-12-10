@@ -333,6 +333,16 @@ Days live in `exercises/aoc_<year>_day_<NN>/`; each input is `input.txt`
   `make_contiguous()` (borrows `&mut self`, may move elements, O(n)) or a
   `Vec::from` round trip (moves ownership twice). Same issue as a padded or
   cropped image whose rows aren't one contiguous `[u8]`.
+- Each call to a function is a separate run. Calling `create_fruit_salad(n)`
+  on its own line and again inside `println!` makes two independent salads,
+  and the first is dropped at its `;` without ever being shown.
+  (Misconception in `cli_salad`: thought the printed salad was "the shuffled
+  version" from the first call.) Bind once (`let salad = ...`), then borrow.
+  Same bug as capturing a frame twice: detect on one, draw on the other.
+- A function can't return references to its own locals: `iter()` on a local
+  `Vec` yields `&String`s that would dangle once the Vec drops at return
+  (E0106, then E0515). Return owned data via `into_iter()`. `take(n)` stops
+  silently at the end, while slicing `&v[..n]` panics.
 
 ## Next steps
 

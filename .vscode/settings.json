@@ -30,5 +30,6 @@
         "courses/coursera-data-engineering-with-rust/vector_fruit_salad/Cargo.toml",
         "courses/coursera-data-engineering-with-rust/vecdeque_fruit_salad/Cargo.toml",
         "courses/coursera-data-engineering-with-rust/linked_list_fruit_salad/Cargo.toml",
+        "courses/coursera-data-engineering-with-rust/cli_salad/Cargo.toml",
     ]
 }
